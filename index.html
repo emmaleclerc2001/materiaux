@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Évaluation MP — Partie 1 : QCM (Centrale Lyon ENISE)</title>
+<style>
+  :root{
+    --red:#b31733; --red-dark:#8e1228; --bg:#faf6f7; --card:#ffffff;
+    --ink:#241a1d; --muted:#7a6a6e; --line:#efdfe2; --ok:#2e8b57;
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{font-family:'Segoe UI',system-ui,-apple-system,Arial,sans-serif;background:var(--bg);color:var(--ink);margin:0;line-height:1.5;}
+  header{background:linear-gradient(135deg,var(--red),var(--red-dark));color:#fff;padding:20px;}
+  header h1{margin:0;font-size:clamp(1.05rem,2.5vw,1.35rem);}
+  header p{margin:4px 0 0;opacity:.92;font-size:clamp(.78rem,1.6vw,.88rem);}
+  .wrap{max-width:860px;margin:0 auto;padding:20px;}
+  @media(max-width:640px){.wrap{padding:12px;}}
+  .notice{background:#fff3ec;border:1px solid #f0cdb6;border-radius:10px;padding:14px 16px;font-size:.9rem;margin-bottom:18px;}
+  .notice b{color:var(--red);}
+  .schedule{background:#fff;border:1.5px solid var(--red);border-radius:10px;padding:12px 16px;margin-bottom:18px;font-size:.9rem;}
+  .schedule b{color:var(--red-dark);}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin-bottom:20px;box-shadow:0 1px 4px rgba(140,30,55,.07);}
+  @media(max-width:640px){.panel{padding:14px 12px;}}
+  .panel h2{margin:0 0 4px;color:var(--red-dark);font-size:1.12rem;}
+  .panel .sub{color:var(--muted);font-size:.85rem;margin-bottom:12px;}
+  .id-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-bottom:8px;}
+  label.fld{display:block;font-size:.85rem;color:var(--muted);font-weight:600;}
+  input[type=text],textarea,input[type=datetime-local]{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:16px;background:#fdfafb;}
+  input:focus,textarea:focus{outline:2px solid var(--red);border-color:var(--red);}
+  .q{border-top:1px dashed var(--line);padding:14px 0;}
+  .q:first-of-type{border-top:none;}
+  .q-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;}
+  .q-head b{font-size:.95rem;}
+  .pts{background:#fbe4e9;color:var(--red-dark);border-radius:20px;padding:2px 10px;font-size:.75rem;font-weight:700;white-space:nowrap;}
+  .opt{display:block;padding:7px 10px;margin:4px 0;border:1px solid var(--line);border-radius:8px;cursor:pointer;font-size:.9rem;background:#fdfafb;}
+  .opt:hover{border-color:var(--red);}
+  .opt input{margin-right:8px;accent-color:var(--red);transform:scale(1.15);}
+  .btnbar{position:sticky;bottom:0;background:var(--bg);padding:14px 0;border-top:1px solid var(--line);display:flex;gap:10px;flex-wrap:wrap;align-items:center;}
+  button{border:none;border-radius:10px;padding:12px 20px;font:inherit;font-weight:600;cursor:pointer;}
+  @media(max-width:640px){.btnbar button{flex:1 1 100%;}}
+  .btn-main{background:var(--red);color:#fff;}
+  .btn-main:hover{background:var(--red-dark);}
+  .btn-ghost{background:#fff;color:var(--red-dark);border:1.5px solid var(--red);}
+  #progress{font-size:.85rem;color:var(--muted);margin-left:auto;}
+  @media(max-width:640px){#progress{margin-left:0;}}
+  .saved{color:var(--ok);font-size:.8rem;}
+  footer{text-align:center;color:var(--muted);font-size:.78rem;padding:10px 0 30px;}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Évaluation — Matériaux et Procédés · Partie 1 / 2</h1>
+    <p>Centrale Lyon – ENISE · 1ʳᵉ année · QCM · Durée : 1 h 30 · Note /8 · Documents non autorisés · Copier-coller désactivé</p>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="notice">
+    <b>Avant de commencer :</b> vos réponses sont enregistrées automatiquement dans votre navigateur.
+    Le <b>copier-coller est désactivé dans tous les champs</b> (y compris la saisie de votre nom) : répondez en tapant vos réponses.
+    À la fin, cliquez <b>une seule fois</b> sur <b>« Envoyer la Partie 1 à l'enseignant »</b> : un fichier Markdown
+    <b>Prénom.Nom.date.PartieA.md</b> est téléchargé — <b>joignez-le au message</b> qui s'ouvre, puis envoyez.
+    L'<b>horodatage de référence est celui de réception du mail</b>.
+  </div>
+
+  <div class="schedule">
+    <b>Déroulé</b> — ① <b>Partie 1 (QCM) : 1 h 30</b> → ② Pause : 15 min → ③ Partie 2 (études de cas) : distribuée après la pause.
+  </div>
+
+  <div class="panel" id="identite">
+    <h2>Identification — Partie 1 (avant la pause)</h2>
+    <div class="id-grid">
+      <div><label class="fld">Prénom Nom (séparés par un espace)</label><input type="text" id="f-nom" data-store="nom" placeholder="ex. Marie Dupont"></div>
+      <div><label class="fld">Mail ENISE</label><input type="text" id="f-mail" data-store="mail" placeholder="prenom.nom@etu.enise.fr"></div>
+      <div><label class="fld">Date et horaire de l'épreuve</label><input type="datetime-local" id="f-date" data-store="date"></div>
+    </div>
+    <span class="saved" id="saveState"></span>
+  </div>
+
+  <div class="panel">
+    <h2>Partie A — QCM (8 points · 1 h 30)</h2>
+    <div class="sub">Deux questions libres puis 27 QCM — une ou deux réponses possibles (précisé par question). Barème : +0,4 / −0,1 par erreur / 0 si vide. Les questions marquées ● sont à réponses multiples.</div>
+
+    <div class="q">
+      <div class="q-head"><b>Q0 — Question libre (matériaux)</b><span class="pts">question libre</span></div>
+      <p style="font-size:.92rem;margin:4px 0 6px;">Citez les <b>10 familles de matériaux</b> étudiées en cours (séparez par des virgules).</p>
+      <textarea data-store="q0" rows="3"></textarea>
+    </div>
+
+    <div class="q">
+      <div class="q-head"><b>Q0b — Question libre (procédés)</b><span class="pts">question libre</span></div>
+      <p style="font-size:.92rem;margin:4px 0 2px;">Citez les <b>6 principales familles de procédés</b> vues en cours et donnez pour <b>chacune</b> sa caractéristique principale (format conseillé : « Nom — caractéristique », une par ligne).</p>
+      <textarea data-store="q0b" rows="7"></textarea>
+      <p class="tip">Exemple de format attendu : « Injection — donner forme à une matière fluidifiée dans un moule… » (un procédé peut servir d'exemple dans la caractéristique).</p>
+    </div>
+    <div id="qcmZone"></div>
+  </div>
+
+  <!-- ============ ENVOI ============ -->
+  <div class="panel" id="recap">
+    <h2>Envoi de votre copie — Partie 1</h2>
+    <div class="sub">Un seul bouton : le fichier <b>Prénom.Nom.date.PartieA.md</b> est téléchargé (joignez-le au mail) et votre messagerie s'ouvre pré-remplie.</div>
+    <div class="btnbar">
+      <button class="btn-main" id="btnSend">Envoyer la Partie 1 à l'enseignant</button>
+      <button class="btn-ghost" id="btnCopy">Copier le récapitulatif (secours)</button>
+      <span id="progress"></span>
+    </div>
+    <textarea id="recapBox" readonly style="min-height:200px;font-family:ui-monospace,Consolas,monospace;font-size:.76rem;white-space:pre-wrap;" placeholder="Le récapitulatif de secours apparaîtra ici après « Copier »…"></textarea>
+  </div>
+
+  <footer>Sauvegarde locale automatique · Horodatage de référence = réception du mail · Partie 1 / 2</footer>
+</div>
+
+<script>
+/* ================= PARTIE A : données QCM ================= */
+const QCM = [
+ {id:"q1", multi:false, t:"Selon le cours, quels trois éléments doivent se choisir ensemble, jamais isolément ?", o:["A. Fonction, coûts, délais","B. Géométrie, matériau, procédé","C. Matériau, finition, marketing","D. Volume, géométrie, couleur"]},
+ {id:"q2", multi:false, t:"Lequel de ces critères appartient à la famille des critères économiques du choix d'un matériau ?", o:["A. La recyclabilité","B. Le volume de production","C. La dureté","D. La conductivité thermique"]},
+ {id:"q3", multi:true, t:"Parmi les métaux suivants, lesquels sont non ferreux ?", o:["A. Aluminium","B. Fonte","C. Cuivre","D. Acier"]},
+ {id:"q4", multi:false, t:"Laquelle de ces techniques n'appartient pas aux 6 grandes familles de procédés, mais constitue une famille transversale ?", o:["A. Enlèvement de matière","B. Consolidation (frittage, forgeage)","C. Anodisation","D. Procédés en continu"]},
+ {id:"q5", multi:true, t:"Concernant les thermoplastiques :", o:["A. Ils polymérisent une seule fois, définitivement","B. Ils fondent et peuvent se reformer","C. Ils représentent environ 83 % de la production de plastiques","D. L'époxy et la bakélite en sont des exemples typiques"]},
+ {id:"q6", multi:false, t:"Laquelle de ces matières est un polymère thermodurcissable, vu en cours ?", o:["A. Le PE (polyéthylène)","B. L'époxy","C. Le PET","D. Le PP"]},
+ {id:"q27", multi:true, t:"Quelles sont les deux grandes familles de plastiques, avec leur caractéristique principale ?", o:["A. Thermoplastiques : ils fondent et peuvent se reformer plusieurs fois","B. Thermodurcissables : ils polymérisent une seule fois, définitivement","C. Thermoplastiques : ils durcissent définitivement à la cuisson","D. Thermodurcissables : ils refondent facilement au chauffage"]},
+ {id:"q7", multi:true, t:"Concernant le béton, le cours indique :", o:["A. Il est composé de ciment + granulats + eau (+ adjuvants)","B. Il présente une excellente résistance en compression","C. Il présente une excellente résistance en traction","D. C'est un matériau pur, sans mélange"]},
+ {id:"q8", multi:true, t:"Concernant le principe des composites :", o:["A. La matrice et le renfort sont mélangés à l'échelle atomique","B. Un composite associe une matrice et un renfort (fibres)","C. Les propriétés combinées dépassent la somme des propriétés individuelles (« 1 + 1 = 3 »)","D. Le renfort est exclusivement métallique"]},
+ {id:"q9", multi:false, t:"Quelle propriété est caractéristique des céramiques ?", o:["A. Très dures mais cassantes","B. Souples et élastiques","C. Bonnes conductrices électriques","D. Transparents et légers"]},
+ {id:"q10", multi:false, t:"Que dit le cours du recyclage de l'aluminium ?", o:["A. Il est recyclable à 100 %","B. Il n'est pas recyclable","C. Il n'est recyclable qu'une seule fois","D. Son recyclage demande plus d'énergie que sa production primaire"]},
+ {id:"q11", multi:false, t:"Quels plastiques sont recyclables « directement » (par refonte) ?", o:["A. Les thermoplastiques","B. Les thermodurcissables","C. Tous les plastiques","D. Aucun plastique"]},
+ {id:"q12", multi:true, t:"Concernant les procédés en continu (extrusion, calandrage, pultrusion) :", o:["A. Ils permettent de produire toutes les géométries","B. Ils produisent un profilé de section constante « au kilomètre »","C. Leur coût unitaire est très bas sur de grandes longueurs","D. Ils sont adaptés à la production de pièces uniques"]},
+ {id:"q13", multi:false, t:"TP1 : un échantillon flotte dans l'eau. Sa densité est donc :", o:["A. Supérieure à 1","B. Inférieure à 1","C. Égale à 2,5","D. Impossible à déterminer"]},
+ {id:"q14", multi:true, t:"TP1 : précaution(s) logique(s) du test de magnétisme ?", o:["A. L'absence d'attraction prouve l'absence de métal","B. L'aluminium, très courant, n'est pas attiré par un aimant","C. L'attraction par l'aimant indique un métal ferreux","D. Tous les métaux sont magnétiques"]},
+ {id:"q15", multi:false, t:"Pourquoi un objet métallique semble-t-il « froid » au toucher, alors qu'il est à la température de la pièce ?", o:["A. Parce que le métal conduit la chaleur et l'évacue rapidement depuis la main","B. Parce qu'il est réellement à une température plus basse que la pièce","C. Parce que sa surface est rugueuse","D. Parce qu'il est léger"]},
+ {id:"q16", multi:false, t:"Un objet plastique présente une arête continue sur tout le pourtour : cette ligne de joint indique que la pièce a été...", o:["A. Moulée dans un moule en deux parties (les deux moitiés se rejoignent là)","B. Tournée sur un tour","C. Découpée dans une plaque","D. Peinte en deux couches"]},
+ {id:"q17", multi:false, t:"Stries circulaires régulières sur une pièce métallique polie. Quel procédé ?", o:["A. Tournage","B. Fraisage","C. Emboutissage","D. Sérigraphie"]},
+ {id:"q18", multi:false, t:"500 000 bouteilles en PET : quel procédé en très grande série de petits contenants ?", o:["A. Usinage CNC","B. Moulage par soufflage","C. Impression 3D FDM","D. Pultrusion"]},
+ {id:"q19", multi:false, t:"Échantillon TP1 : attiré par l'aimant, froid au toucher, son clair, densité > 7. Hypothèse la plus cohérente ?", o:["A. Acier","B. Aluminium","C. PVC","D. Céramique"]},
+ {id:"q20", multi:false, t:"Quel procédé permet de produire une longue pièce de section constante (tube, règle, profilé) ?", o:["A. L'extrusion","B. Le moulage à la cire perdue","C. Le soudage","D. L'anodisation"]},
+ {id:"q21", multi:true, t:"Textiles : quels sont les trois types de fibres vus en cours ?", o:["A. Fibres naturelles","B. Fibres artificielles","C. Fibres synthétiques","D. Fibres métalliques"]},
+ {id:"q22", multi:true, t:"Bois : quels procédés peut-on utiliser pour le mettre en forme ?", o:["A. Usinage","B. Assemblage (collage, fixation)","C. Injection à chaud dans un moule","D. Sciage"]},
+ {id:"q23", multi:false, t:"Papiers-cartons : sur le plan écologique, que peut-on dire de ce matériau ?", o:["A. Issu d'une ressource renouvelable (bois) et recyclable","B. Issu d'une ressource fossile non renouvelable","C. Impossible à recycler","D. Plus polluant que tous les plastiques"]},
+ {id:"q24", multi:false, t:"Cuir : à quoi sert le tannage ?", o:["A. Rendre la peau imputrescible, souple et durable","B. Colorer le cuir uniquement","C. Rendre le cuir rigide et cassant","D. Coller plusieurs peaux entre elles"]},
+ {id:"q25", multi:true, t:"Verre : quelles sont trois propriétés clés vues en cours ?", o:["A. Transparence","B. Dureté","C. Inertie chimique","D. Élasticité (il se plie et reprend sa forme)"]},
+ {id:"q26", multi:false, t:"Qu'est-ce qu'un matériau renouvelable ?", o:["A. Un matériau issu de ressources naturelles capables de se régénérer plus vite qu'on ne les consomme (bois, fibres naturelles…)","B. Un matériau qui peut se recycler plusieurs fois","C. Un matériau issu du pétrole","D. Uniquement un matériau biodégradable"]}
+];
+
+/* ================= rendu QCM ================= */
+const qcmZone = document.getElementById('qcmZone');
+QCM.forEach(q=>{
+  const div=document.createElement('div'); div.className='q';
+  div.innerHTML=`<div class="q-head"><b>${q.id.toUpperCase()} — ${q.t}</b><span class="pts">${q.multi?'● plusieurs':'1 seule'}</span></div>`;
+  q.o.forEach((opt,i)=>{
+    const lab=document.createElement('label'); lab.className='opt';
+    lab.innerHTML=`<input type="${q.multi?'checkbox':'radio'}" name="${q.id}" data-val="${String.fromCharCode(65+i)}" data-store="${q.id}-${String.fromCharCode(65+i)}"> ${opt}`;
+    div.appendChild(lab);
+  });
+  qcmZone.appendChild(div);
+});
+
+/* ================= blocage copier-coller dans les champs ================= */
+function bloquerCollage(e){
+  e.preventDefault();
+  alert('Copier-coller désactivé pendant l\'épreuve : tapez votre réponse au clavier.');
+}
+document.addEventListener('paste', bloquerCollage);
+document.addEventListener('drop', function(e){
+  // empêche aussi le glisser-déposer de texte dans les champs
+  if(e.target && (e.target.tagName==='TEXTAREA' || e.target.tagName==='INPUT')){
+    e.preventDefault();
+    alert('Glisser-déposer désactivé pendant l\'épreuve : tapez votre réponse au clavier.');
+  }
+});
+
+/* ================= sauvegarde locale (clé dédiée Partie A) ================= */
+const KEY='evalMP_answers_partA_v2';
+function saveAll(){
+  const data={};
+  document.querySelectorAll('[data-store]').forEach(el=>{
+    if(el.type==='checkbox'||el.type==='radio') data[el.dataset.store]=el.checked;
+    else data[el.dataset.store]=el.value;
+  });
+  try{ localStorage.setItem(KEY,JSON.stringify(data));
+    document.getElementById('saveState').textContent='✔ enregistré localement à '+new Date().toLocaleTimeString('fr-FR');
+  }catch(e){}
+}
+function loadAll(){
+  try{
+    const data=JSON.parse(localStorage.getItem(KEY)||'{}');
+    document.querySelectorAll('[data-store]').forEach(el=>{
+      const v=data[el.dataset.store]; if(v===undefined)return;
+      if(el.type==='checkbox'||el.type==='radio') el.checked=v; else el.value=v;
+    });
+  }catch(e){}
+}
+loadAll();
+document.addEventListener('change',saveAll);
+document.addEventListener('input',()=>{clearTimeout(window._t);window._t=setTimeout(saveAll,800);});
+
+/* ================= helpers ================= */
+function gv(sel){const el=document.querySelector(sel);if(!el)return'';return (el.type==='checkbox'||el.type==='radio')?(el.checked?'X':''):el.value.trim();}
+function rv(name){const el=document.querySelector(`input[name="${name}"]:checked`);return el?el.dataset.val:'';}
+
+/* ================= récapitulatif Markdown — Partie A ================= */
+function buildMarkdown(){
+  const now=new Date();
+  const ts=now.toLocaleDateString('fr-FR')+' '+now.toLocaleTimeString('fr-FR');
+  const L=[];
+  L.push('# Évaluation Matériaux et Procédés — Partie 1 (QCM)');
+  L.push('');
+  L.push('- **Nom :** '+gv('#f-nom'));
+  L.push('- **Mail ENISE :** '+gv('#f-mail'));
+  L.push('- **Date/horaire de l\'épreuve (saisi) :** '+gv('#f-date'));
+  L.push('- **Fichier généré le :** '+ts+' (horodatage de référence : réception du mail)');
+  L.push('');
+  L.push('## Questions libres');
+  L.push('- **Q0 (10 familles de matériaux)** : '+(gv('[data-store=q0]')||'—'));
+  L.push('- **Q0b (6 familles de procédés + caractéristiques)** :');
+  L.push('');
+  L.push('```');
+  L.push(gv('[data-store=q0b]')||'—');
+  L.push('```');
+  L.push('');
+  L.push('## QCM');
+  QCM.forEach(q=>{
+    const sel=[...document.querySelectorAll(`input[name="${q.id}"]:checked`)].map(e=>e.dataset.val);
+    L.push(`- **${q.id.toUpperCase()}** : ${sel.length?sel.join(', '):'—'}`);
+  });
+  L.push('');
+  L.push('*Fin de la Partie 1.*');
+  return L.join('\n');
+}
+
+/* ================= envoi ================= */
+const DEST='alexandre.peutin@enise.fr';
+function nameParts(){
+  const raw=gv('#f-nom');
+  const parts=raw.split(/\s+/).filter(Boolean);
+  const prenom=(parts[0]||'Eleve').replace(/[^a-zA-ZÀ-ÿ\-]/g,'');
+  const nom=(parts.slice(1).join('-')||'SansNom').replace(/[^a-zA-ZÀ-ÿ\-]/g,'');
+  return {prenom,nom};
+}
+document.getElementById('btnSend').addEventListener('click',()=>{
+  if(!gv('#f-nom')){alert('Merci de renseigner votre Prénom Nom en haut du formulaire.');return;}
+  const md=buildMarkdown();
+  const {prenom,nom}=nameParts();
+  const d=new Date();
+  const dateStr=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+  const fname=`${prenom}.${nom}.${dateStr}.PartieA.md`;
+  // 1) téléchargement du fichier Markdown (à joindre au mail)
+  const blob=new Blob([md],{type:'text/markdown;charset=utf-8'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob); a.download=fname;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),3000);
+  // 2) ouverture du mail pré-rempli vers l'adresse unique de l'enseignant
+  const subj=`Évaluation MP — Partie 1 — ${gv('#f-nom')} — ${gv('#f-date')||dateStr}`;
+  const body=`Bonjour,\n\nVeuillez trouver en pièce jointe ma feuille de réponses de la Partie 1 : ${fname}\n\nNom : ${gv('#f-nom')}\nMail ENISE : ${gv('#f-mail')}\n\nNB : si le corps du message paraît tronqué, la pièce jointe fait foi.\n\n---\n\n${md}`;
+  location.href=`mailto:${DEST}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;
+});
+document.getElementById('btnCopy').addEventListener('click',async()=>{
+  const box=document.getElementById('recapBox');
+  box.value=buildMarkdown();
+  try{await navigator.clipboard.writeText(box.value);alert('Récapitulatif copié — à coller dans un mail vers '+DEST+' si l\'envoi classique échoue.');}
+  catch(e){box.select();document.execCommand('copy');alert('Récapitulatif copié.');}
+});
+setInterval(()=>{
+  let done=0,total=0;
+  document.querySelectorAll('[data-store]').forEach(el=>{
+    if(el.id==='f-date')return;
+    total++;
+    if(el.type==='checkbox'||el.type==='radio'){if(el.checked)done++;}
+    else if(el.value.trim())done++;
+  });
+  document.getElementById('progress').textContent=`${done}/${total} champs renseignés`;
+},1200);
+</script>
+</body>
+</html>
